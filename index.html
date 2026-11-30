@@ -27,6 +27,9 @@ input{font-family:inherit;font-size:27px;color:#1E2559;background:#FFFFFF;border
 input:focus{outline:3px solid #B9A7F5;outline-offset:2px}
 .tick{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start;font-size:22px;line-height:1.2;cursor:pointer}
 .tick input{width:30px;height:30px;padding:0;margin-top:2px;border:3px solid #1E2559;box-shadow:none;accent-color:#1E2559}
+.age{display:flex;flex-direction:column;gap:6px;font-size:22px;line-height:1.2}
+.age em{font-style:normal;opacity:.7}
+select{font-family:inherit;font-size:24px;color:#1E2559;background:#FFFFFF;border:3px solid #1E2559;border-radius:14px;padding:10px 14px;width:100%}
 .priv{font-size:17px;text-align:center;opacity:.78}
 .priv a{color:#1E2559}
 .done{display:none;flex-direction:column;gap:16px}
@@ -47,6 +50,17 @@ button:disabled{opacity:.6}
   <p class="sub" id="sub">What worked for real UK parents, at bedtime and in the middle of the night.</p>
   <form id="f" novalidate>
     <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="your@email.com">
+    <!-- 30/11, go de qlf (plan de Namy, geste 3) : l'âge de l'enfant, FACULTATIF, envoyé à Klaviyo en child_age -->
+    <label class="age" for="age"><span>How old is your child? <em>(optional)</em></span>
+      <select id="age" name="child_age">
+        <option value="">Pick one</option>
+        <option>Under 3</option>
+        <option>3-4</option>
+        <option>5-6</option>
+        <option>7-10</option>
+        <option>11+</option>
+      </select>
+    </label>
     <label class="tick" for="weekly"><input id="weekly" type="checkbox"><span>Send me the guide, then one short email a week. Unsubscribe in one click.</span></label>
     <button id="go" type="submit">Get the guide</button>
     <p class="err" id="err" role="alert"></p>
@@ -91,7 +105,9 @@ document.getElementById("f").addEventListener("submit", function (e) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "That email doesn't look right. Have another go?"; return; }
   if (!wk.checked) { err.textContent = "Tick the box to get your guide."; return; }
   go.disabled = true; go.textContent = "Sending…";
-  var body = {data:{type:"subscription",attributes:{profile:{data:{type:"profile",attributes:{email:email,properties:{kip_guide:key,kip_source:"guide.kipworth.co.uk",kip_weekly:true},subscriptions:{email:{marketing:{consent:"SUBSCRIBED"}}}}}}},relationships:{list:{data:{type:"list",id:"VVyQXF"}}}}};
+  var props = {kip_guide:key,kip_source:"guide.kipworth.co.uk",kip_weekly:true};
+  var age = document.getElementById("age").value; if (age) props.child_age = age;
+  var body = {data:{type:"subscription",attributes:{profile:{data:{type:"profile",attributes:{email:email,properties:props,subscriptions:{email:{marketing:{consent:"SUBSCRIBED"}}}}}}},relationships:{list:{data:{type:"list",id:"VVyQXF"}}}}};
   fetch("https://a.klaviyo.com/client/subscriptions?company_id=RZN8wH", {method:"POST", headers:{"revision":"2025-10-15","Content-Type":"application/vnd.api+json","Accept":"application/vnd.api+json"}, body:JSON.stringify(body)})
     .then(function (r) {
       if (r.status === 202 || r.status === 200 || r.status === 201) { document.getElementById("sentto").textContent = email; var SUBJ = {}; document.getElementById("subj").textContent = SUBJ[key] || "Your bedtime guide's here"; Array.prototype.forEach.call(document.querySelectorAll("main > :not(.brand):not(#draw):not(#done)"), function (n) { n.style.display = "none"; }); var d = document.getElementById("done"); d.style.display = "flex"; d.querySelector(".k").style.marginTop = "92px"; window.scrollTo(0, 0); return; }
