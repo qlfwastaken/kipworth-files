@@ -11,24 +11,24 @@
 <style>
 /* DA du carrousel v10 validé le 21/11 : lavande, Patrick Hand, KIPWORTH en Oswald, surligneur, dessins au crayon. */
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#DCD5FA;color:#1E2559;font-family:'Patrick Hand',cursive;font-size:20px;line-height:1.25;
+body{background:#F1EADF;color:#1B2340;font-family:'Patrick Hand',cursive;font-size:20px;line-height:1.25;
   padding:22px max(20px,env(safe-area-inset-right)) 36px max(20px,env(safe-area-inset-left))}
 main{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:18px;position:relative}
 .brand{text-align:center;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em}
 .moon{position:absolute;right:-4px;top:26px;width:118px;transform:rotate(3deg)}
 .k{font-size:24px;transform:rotate(-1.5deg);transform-origin:left;margin-top:58px}
 h1{font-weight:400;font-size:58px;line-height:.95;margin-top:-6px}
-.m{background-image:linear-gradient(#B9A7F5,#B9A7F5);background-repeat:no-repeat;background-size:100% 36%;background-position:0 86%;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.m{background-image:linear-gradient(#FFCE40,#FFCE40);background-repeat:no-repeat;background-size:100% 36%;background-position:0 86%;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .feat{display:flex;flex-direction:column;gap:14px;margin-top:4px}
 .feat a.cov{display:block;align-self:center;width:78%;transform:rotate(-1.5deg)}
-.feat a.cov img{width:100%;display:block;border-radius:6px;box-shadow:0 10px 26px rgba(30,37,89,.22)}
-.tag{align-self:flex-start;font-size:19px;background:#1E2559;color:#DCD5FA;border-radius:999px;padding:2px 12px}
+.feat a.cov img{width:100%;display:block;border-radius:6px;box-shadow:0 10px 26px rgba(27,35,64,.22)}
+.tag{align-self:flex-start;font-size:19px;background:#1B2340;color:#F1EADF;border-radius:999px;padding:2px 12px}
 .feat h2{font-weight:400;font-size:34px;line-height:1}
 .feat p{font-size:22px}
-.btn{display:block;text-align:center;text-decoration:none;background:#1E2559;color:#FFFFFF;font-size:26px;border-radius:14px;padding:12px 16px;transform:rotate(-.6deg)}
-.btn:active,.btn:hover{background:#3B3F8F}
+.btn{display:block;text-align:center;text-decoration:none;background:#1B2340;color:#FFFFFF;font-size:26px;border-radius:14px;padding:12px 16px;transform:rotate(-.6deg)}
+.btn:active,.btn:hover{background:#2C3A66}
 .fine{font-size:18px;opacity:.75;text-align:center}
-.more{display:flex;flex-direction:column;gap:12px;border-top:2px dashed rgba(30,37,89,.25);padding-top:18px;margin-top:8px}
+.more{display:flex;flex-direction:column;gap:12px;border-top:2px dashed rgba(27,35,64,.25);padding-top:18px;margin-top:8px}
 .more h3{font-weight:400;font-size:28px}
 .mini{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;text-decoration:none;color:inherit;background:rgba(255,255,255,.45);border-radius:14px;padding:10px}
 .mini img{width:92px;height:70px;object-fit:cover;border-radius:8px;display:block}
@@ -36,7 +36,7 @@ h1{font-weight:400;font-size:58px;line-height:.95;margin-top:-6px}
 .mini b{font-weight:400;font-size:22px;line-height:1.05}
 .mini span{font-size:17px;opacity:.85}
 .mini em{font-style:normal;font-size:18px;text-decoration:underline}
-footer{border-top:2px dashed rgba(30,37,89,.25);padding-top:18px;margin-top:8px;display:flex;flex-direction:column;gap:6px;text-align:center;font-size:19px}
+footer{border-top:2px dashed rgba(27,35,64,.25);padding-top:18px;margin-top:8px;display:flex;flex-direction:column;gap:6px;text-align:center;font-size:19px}
 footer b{font-weight:400;font-size:28px}
 </style>
 </head>
@@ -61,8 +61,8 @@ footer b{font-weight:400;font-size:28px}
 // Les guides, le plus récent en premier. Ajouter un guide = ajouter une ligne ici (21/11).
 var GUIDES = [
   {key:"guide", title:"Will He Ever Just Stay in Bed?",
-   feat:"Five moments of the evening, and what real UK parents did at each one.",
-   small:"Five moments of the evening, and what real UK parents did at each one.",
+   feat:"Five moments of the evening, and what other parents did at each one.",
+   small:"Five moments of the evening, and what other parents did at each one.",
    pdf:"/Kipworth-Bedtime-Guide.pdf", img:"img/guide-cover.jpg", fine:"9 pages. Save it to your phone."}
 ];
 var g = new URLSearchParams(location.search).get("g");

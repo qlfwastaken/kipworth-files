@@ -11,31 +11,31 @@
 /* 21/11 : la page qui demande le mail, dans la DA du carrousel v10 (qlf). ?g=2am ou ?g=bedtime choisit le guide (défaut : bedtime).
    L'inscription part dans la liste Klaviyo actuelle (VVyQXF) avec la propriété kip_guide ; en cas d'erreur, on renvoie au formulaire Klaviyo d'avant. */
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#DCD5FA;color:#1E2559;font-family:'Patrick Hand',cursive;font-size:20px;line-height:1.25;
+body{background:#F1EADF;color:#1B2340;font-family:'Patrick Hand',cursive;font-size:20px;line-height:1.25;
   padding:22px max(20px,env(safe-area-inset-right)) 40px max(20px,env(safe-area-inset-left))}
 main{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:16px;position:relative}
 .brand{text-align:center;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em}
 .d{position:absolute;right:-4px;top:22px;width:108px;transform:rotate(-5deg)}
 .k{font-size:24px;transform:rotate(-1.5deg);transform-origin:left;margin-top:92px}
 h1{font-weight:400;font-size:40px;line-height:.98}
-.m{background-image:linear-gradient(#B9A7F5,#B9A7F5);background-repeat:no-repeat;background-size:100% 36%;background-position:0 86%;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.m{background-image:linear-gradient(#FFCE40,#FFCE40);background-repeat:no-repeat;background-size:100% 36%;background-position:0 86%;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .sub{font-size:22px}
-.cov{align-self:center;width:52%;margin-top:6px;transform:rotate(-2deg);border-radius:6px;box-shadow:0 10px 26px rgba(30,37,89,.22);display:block}
+.cov{align-self:center;width:52%;margin-top:6px;transform:rotate(-2deg);border-radius:6px;box-shadow:0 10px 26px rgba(27,35,64,.22);display:block}
 form{display:flex;flex-direction:column;gap:12px;margin-top:4px}
 label{font-size:26px}
-input{font-family:inherit;font-size:27px;color:#1E2559;background:#FFFFFF;border:4px solid #1E2559;border-radius:14px;padding:16px 16px;width:100%;box-shadow:0 0 0 6px #B9A7F5}
-input:focus{outline:3px solid #B9A7F5;outline-offset:2px}
+input{font-family:inherit;font-size:27px;color:#1B2340;background:#FFFFFF;border:4px solid #1B2340;border-radius:14px;padding:16px 16px;width:100%;box-shadow:0 0 0 6px #FFCE40}
+input:focus{outline:3px solid #FFCE40;outline-offset:2px}
 .tick{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start;font-size:22px;line-height:1.2;cursor:pointer}
-.tick input{width:30px;height:30px;padding:0;margin-top:2px;border:3px solid #1E2559;box-shadow:none;accent-color:#1E2559}
+.tick input{width:30px;height:30px;padding:0;margin-top:2px;border:3px solid #1B2340;box-shadow:none;accent-color:#1B2340}
 .age{display:flex;flex-direction:column;gap:6px;font-size:22px;line-height:1.2}
 .age em{font-style:normal;opacity:.7}
-select{font-family:inherit;font-size:24px;color:#1E2559;background:#FFFFFF;border:3px solid #1E2559;border-radius:14px;padding:10px 14px;width:100%}
+select{font-family:inherit;font-size:24px;color:#1B2340;background:#FFFFFF;border:3px solid #1B2340;border-radius:14px;padding:10px 14px;width:100%}
 .priv{font-size:17px;text-align:center;opacity:.78}
-.priv a{color:#1E2559}
+.priv a{color:#1B2340}
 .done{display:none;flex-direction:column;gap:16px}
-.done .tip{background:#FFFFFF;border-radius:14px;padding:14px 16px;font-size:21px;box-shadow:0 0 0 4px #B9A7F5}
+.done .tip{background:#FFFFFF;border-radius:14px;padding:14px 16px;font-size:21px;box-shadow:0 0 0 4px #FFCE40}
 .done .mail{font-family:inherit;word-break:break-all}
-button{font-family:inherit;font-size:26px;color:#FFFFFF;background:#1E2559;border:0;border-radius:14px;padding:12px 16px;cursor:pointer;transform:rotate(-.6deg)}
+button{font-family:inherit;font-size:26px;color:#FFFFFF;background:#1B2340;border:0;border-radius:14px;padding:12px 16px;cursor:pointer;transform:rotate(-.6deg)}
 button:disabled{opacity:.6}
 .err{font-size:18px;color:#B3261E;min-height:22px}
 .fine{font-size:17px;opacity:.78;text-align:center}
@@ -47,7 +47,7 @@ button:disabled{opacity:.6}
   <img class="d" id="draw" src="your-guide/img/house.png" alt="">
   <div class="k">Free guide</div>
   <h1 id="title">Tips for your child who <span class="m">won't sleep</span></h1>
-  <p class="sub" id="sub">What worked for real UK parents, at bedtime and in the middle of the night.</p>
+  <p class="sub" id="sub">What worked for other parents, at bedtime and in the middle of the night.</p>
   <form id="f" novalidate>
     <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="your@email.com">
     <!-- 30/11, go de qlf (plan de Namy, geste 3) : l'âge de l'enfant, FACULTATIF, envoyé à Klaviyo en child_age -->
@@ -79,9 +79,9 @@ button:disabled{opacity:.6}
 </main>
 <script>
 var GUIDES = {
-  "all": {kick:"Free guide", title:"Tips for your child who <span class=\"m\">won't sleep</span>", sub:"What worked for real UK parents, at bedtime and in the middle of the night.", cover:"", draw:"your-guide/img/house.png", btn:"Get the guide", next:"/your-guide/"},
-  "lastorders": {title:"What Nan <span class=\"m\">Whispered</span>", sub:"Her whole sentence, and what real UK parents did at bedtime.", cover:"your-guide/img/lastorders-cover.jpg", draw:"your-guide/img/kprize.png"},
-  "2am": {title:"Why He Comes and Finds You <span class=\"m\">in the Night</span>", sub:"Five things that worked for real UK parents, and what they told their kid.", cover:"your-guide/img/2am-cover.jpg", draw:"your-guide/img/kmoon.png"},
+  "all": {kick:"Free guide", title:"Tips for your child who <span class=\"m\">won't sleep</span>", sub:"What worked for other parents, at bedtime and in the middle of the night.", cover:"", draw:"your-guide/img/house.png", btn:"Get the guide", next:"/your-guide/"},
+  "lastorders": {title:"What Nan <span class=\"m\">Whispered</span>", sub:"Her whole sentence, and what other parents did at bedtime.", cover:"your-guide/img/lastorders-cover.jpg", draw:"your-guide/img/kprize.png"},
+  "2am": {title:"Why He Comes and Finds You <span class=\"m\">in the Night</span>", sub:"Five things that worked for other parents, and what they told their kid.", cover:"your-guide/img/2am-cover.jpg", draw:"your-guide/img/kmoon.png"},
   "bedtime": {title:"Why Nobody's Asleep <span class=\"m\">Yet</span>", sub:"Four bedtime battles, why each one happens, and one thing to try tonight for each.", cover:"your-guide/img/bedtime.jpg", draw:"your-guide/img/house.png"}
 };
 var FALLBACK = "https://manage.kmail-lists.com/subscriptions/subscribe?a=RZN8wH&g=VVyQXF";
